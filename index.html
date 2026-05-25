@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Kun Tartibim & Dashboard</title>
+    
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignal.SDK.page.js" defer></script>
+    <script>
+      window.OneSignal = window.OneSignal || [];
+      OneSignal.push(function() {
+        OneSignal.init({
+          appId: "BU_YERGA_ONESIGNAL_APP_ID_JOYLASHTIRILADI", // <-- O'zingizning App ID'ingizni shu yerga qo'ying
+          safari_web_id: "OPTIONAL_SAFARI_ID", // Safari uchun ixtiyoriy
+          notifyButton: {
+            enable: true, // Saytda avtomatik kichkina qo'ng'iroqcha tugmasi chiqadi
+          },
+        });
+      });
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --primary-color: #3498db;
+            --accent-color: #2ecc71;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* ASOSIY TEPADAGI OYNA */
+        .current-status-box {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+        }
+
+        .current-status-box h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+        }
+
+        .current-task {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            display: block;
+        }
+
+        /* FOYDALI O'RGANISH SAYTLARI BLOKI */
+        .resources-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .resource-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .resource-card h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+
+        .resource-card a {
+            display: block;
+            color: #3498db;
+            text-decoration: none;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .resource-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* HAFTALIK JADVAL GRID */
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .day-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 5px solid #ccc;
+        }
+
+        .day-card.active-day {
+            border-top-color: var(--accent-color);
+            box-shadow: 0 6px 15px rgba(46, 204, 113, 0.25);
+        }
+
+        .day-title {
+            font-size: 1.4rem;
+            margin: 0 0 15px 0;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 8px;
+        }
+
+        .schedule-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5px;
+            border-bottom: 1px dashed #edf2f7;
+        }
+
+        .item-time {
+            font-weight: 600;
+            color: #718096;
+            font-size: 0.95rem;
+        }
+
+        .item-name {
+            font-weight: 500;
+        }
+
+        .active-task-row {
+            background-color: #e3f2fd;
+            color: #0d47a1;
+            font-weight: bold;
+            border-radius: 5px;
+            border-left: 4px solid #1e88e5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="current-status-box">
+        <h1 id="live-clock">00:00:00</h1>
+        <div id="current-date" style="font-size: 1.2rem; opacity: 0.9;">Bugun: Yuklanmoqda...</div>
+        
+        <div class="current-task" id="current-activity">Hozir: Yuklanmoqda...</div>
+    </div>
+
+    <div class="resources-section">
+        <h3>🔗 Fanlar bo'yicha foydali o'rganish saytlari</h3>
+        <div class="resources-grid">
+            <div class="resource-card">
+                <h4>🐍 Python & IT</h4>
+                <a href="https://www.w3schools.com/python/" target="_blank">W3Schools Python</a>
+                <a href="https://mohirdev.uz" target="_blank">Mohirdev (O'zbekcha)</a>
+                <a href="https://www.python.org" target="_blank">Python Rasmiy Sayti</a>
+                <a href="https://leetcode.com" target="_blank">LeetCode (Masalalar)</a>
+            </div>
+            <div class="resource-card">
+                <h4>➗ Matematika</h4>
+                <a href="https://uz.khanacademy.org" target="_blank">Khan Academy (O'zbekcha)</a>
+                <a href="https://www.wolframalpha.com" target="_blank">WolframAlpha (Yechimlar)</a>
+            </div>
+            <div class="resource-card">
+                <h4>📚 Ona tili & Tarix</h4>
+                <a href="https://ziyouz.uz" target="_blank">Ziyouz Portali</a>
+                <a href="https://edu.uz" target="_blank">Ta'lim Portali</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="week-grid" id="week-schedule"></div>
+</div>
+
+<script>
+    // Jadval ma'lumotlari
+    const scheduleData = {
+        1: { name: "Dushanba", items: [
+            { start: "08:30", end: "10:30", task: "🐍 Python" },
+            { start: "10:30", end: "11:00", task: "☕ Dam vaqt" },
+            { start: "11:00", end: "12:00", task: "📚 Ona tili" },
+            { start: "12:00", end: "13:30", task: "🍽 Tushlik / Dam" },
+            { start: "13:30", end: "15:00", task: "📜 Tarix" },
+            { start: "15:00", end: "15:30", task: "☕ Dam vaqt" },
+            { start: "15:30", end: "16:30", task: "🐍 Python amaliyot" },
+            { start: "16:30", end: "17:30", task: "🧘 Dam vaqt" },
+            { start: "18:00", end: "21:00", task: "💻 IT Darslari" },
+            { start: "21:30", end: "22:00", task: "🧠 Takrorlash" }
+        ]},
+        2: { name: "Seshanba", items: [
+            { start: "08:00", end: "10:00", task: "🐍 Python" },
+            { start: "10:00", end: "10:30", task: "☕ Dam vaqt" },
+            { start: "10:30", end: "11:30", task: "📚 Ona tili" },
+            { start: "11:30", end: "13:00", task: "🍽 Dam vaqt" },
+            { start: "13:00", end: "14:30", task: "🐍 Python amaliyot" },
+            { start: "14:30", end: "15:30", task: "🧘 Dam vaqt" },
+            { start: "16:30", end: "20:30", task: "➗ Matematika" },
+            { start: "21:00", end: "21:40", task: "🧠 Takrorlash" }
+        ]},
+        3: { name: "Chorshanba", items: [
+            { start: "08:30", end: "10:30", task: "🐍 Python" },
+            { start: "10:30", end: "11:00", task: "☕ Dam vaqt" },
+            { start: "11:00", end: "12:00", task: "📚 Ona tili" },
+            { start: "12:00", end: "14:00", task: "🍽 Dam vaqt" },
+            { start: "14:00", end: "15:00", task: "➗ Matematika" },
+            { start: "15:00", end: "15:30", task: "☕ Dam vaqt" },
+            { start: "15:30", end: "16:30", task: "🐍 Python amaliyot" },
+            { start: "16:30", end: "17:30", task: "🧘 Dam vaqt" },
+            { start: "18:00", end: "21:00", task: "💻 IT Darslari" },
+            { start: "21:30", end: "22:00", task: "🧠 Takrorlash" }
+        ]},
+        4: { name: "Payshanba", items: [
+            { start: "08:00", end: "10:00", task: "🐍 Python" },
+            { start: "10:00", end: "10:30", task: "☕ Dam vaqt" },
+            { start: "10:30", end: "11:30", task: "📚 Ona tili" },
+            { start: "11:30", end: "13:00", task: "📜 Tarix" },
+            { start: "13:00", end: "14:30", task: "🐍 Python amaliyot" },
+            { start: "14:30", end: "15:30", task: "🧘 Dam vaqt" },
+            { start: "16:30", end: "20:30", task: "➗ Matematika" },
+            { start: "21:00", end: "21:40", task: "🧠 Takrorlash" }
+        ]},
+        5: { name: "Juma", items: [
+            { start: "08:30", end: "10:30", task: "🐍 Python" },
+            { start: "10:30", end: "11:00", task: "☕ Dam vaqt" },
+            { start: "11:00", end: "12:00", task: "📚 Ona tili" },
+            { start: "12:00", end: "14:00", task: "🍽 Dam vaqt" },
+            { start: "14:00", end: "15:00", task: "➗ Matematika" },
+            { start: "15:00", end: "15:30", task: "☕ Dam vaqt" },
+            { start: "15:30", end: "16:30", task: "🐍 Python amaliyot" },
+            { start: "16:30", end: "17:30", task: "🧘 Dam vaqt" },
+            { start: "18:00", end: "21:00", task: "💻 IT Darslari" },
+            { start: "21:30", end: "22:00", task: "🧠 Takrorlash" }
+        ]},
+        6: { name: "Shanba", items: [
+            { start: "08:00", end: "10:00", task: "🐍 Python" },
+            { start: "10:00", end: "10:30", task: "☕ Dam vaqt" },
+            { start: "10:30", end: "11:30", task: "📚 Ona tili" },
+            { start: "11:30", end: "13:00", task: "🍽 Dam vaqt" },
+            { start: "13:00", end: "14:30", task: "🐍 Python amaliyot" },
+            { start: "14:30", end: "15:30", task: "🧘 Dam vaqt" },
+            { start: "16:30", end: "20:30", task: "➗ Matematika" },
+            { start: "21:00", end: "21:40", task: "🧠 Takrorlash" }
+        ]},
+        0: { name: "Yakshanba", items: [
+            { start: "09:00", end: "10:30", task: "📜 Tarix" },
+            { start: "10:30", end: "11:30", task: "🐍 Python" },
+            { start: "11:30", end: "12:00", task: "☕ Dam vaqt" },
+            { start: "12:00", end: "13:00", task: "➗ Matematika" },
+            { start: "13:00", end: "15:00", task: "🍽 Dam vaqt" },
+            { start: "15:00", end: "16:00", task: "📚 Ona tili" },
+            { start: "16:00", end: "17:00", task: "🧘 Dam vaqt" },
+            { start: "17:00", end: "18:00", task: "🔁 Takrorlash" }
+        ]}
+    };
+
+    function timeToMinutes(timeStr) {
+        const [hh, mm] = timeStr.split(':').map(Number);
+        return hh * 60 + mm;
+    }
+
+    // Jadvalni chizish
+    function renderSchedule() {
+        const grid = document.getElementById('week-schedule');
+        grid.innerHTML = '';
+        const now = new Date();
+        const currentDayNum = now.getDay();
+        const dayOrder = [1, 2, 3, 4, 5, 6, 0];
+
+        dayOrder.forEach(dayNum => {
+            const dayData = scheduleData[dayNum];
+            const isToday = dayNum === currentDayNum;
+
+            const card = document.createElement('div');
+            card.className = `day-card ${isToday ? 'active-day' : ''}`;
+            
+            let itemsHtml = '';
+            dayData.items.forEach(item => {
+                itemsHtml += `
+                    <li class="schedule-item" id="item-${dayNum}-${item.start}">
+                        <span class="item-time">⏰ ${item.start} – ${item.end}</span>
+                        <span class="item-name">${item.task}</span>
+                    </li>
+                `;
+            });
+
+            card.innerHTML = `
+                <h3 class="day-title">${dayData.name} ${isToday ? '⭐️ (Bugun)' : ''}</h3>
+                <ul class="schedule-list">${itemsHtml}</ul>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    // Har soniyada vaqtni va joriy darsni tekshirish
+    function checkLiveActivity() {
+        const now = new Date();
+        
+        // Soatni yangilash
+        document.getElementById('live-clock').innerText = now.toLocaleTimeString('uz-UZ', { hour12: false });
+
+        const currentDayNum = now.getDay();
+        const currentDayData = scheduleData[currentDayNum];
+        document.getElementById('current-date').innerText = `Bugun: ${currentDayData.name}`;
+
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
+        let currentTaskText = "🎉 Hozircha bo'sh vaqt / Erkin dam olish";
+        let activeItemKey = null;
+
+        document.querySelectorAll('.schedule-item').forEach(el => el.classList.remove('active-task-row'));
+
+        for (let item of currentDayData.items) {
+            const startMin = timeToMinutes(item.start);
+            const endMin = timeToMinutes(item.end);
+
+            if (currentMinutes >= startMin && currentMinutes < endMin) {
+                currentTaskText = `HOZIRGI VAZIFA: ${item.task} (${item.start} - ${item.end})`;
+                activeItemKey = `item-${currentDayNum}-${item.start}`;
+                break;
+            }
+        }
+
+        document.getElementById('current-activity').innerText = currentTaskText;
+
+        if (activeItemKey) {
+            const activeRow = document.getElementById(activeItemKey);
+            if (activeRow) activeRow.classList.add('active-task-row');
+        }
+    }
+
+    renderSchedule();
+    checkLiveActivity();
+    setInterval(checkLiveActivity, 1000);
+</script>
+
+</body>
+</html>
